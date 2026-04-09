@@ -1,0 +1,34 @@
+# auto-generated manually for PHYSEC length tag rewriter block
+
+id: physec_length_tag_rewriter
+label: PHYSEC Length Tag Rewriter
+category: '[IEEE802.11]'
+
+parameters:
+-   id: debug
+    label: Debug
+    dtype: bool
+    default: 'False'
+    options: ['True', 'False']
+    option_labels: [Enable, Disable]
+
+inputs:
+-   domain: stream
+    dtype: complex
+    multiplicity: '1'
+
+outputs:
+-   domain: stream
+    dtype: complex
+    multiplicity: '1'
+
+templates:
+    imports: import ieee802_11
+    make: ieee802_11.physec_length_tag_rewriter(${debug})
+
+documentation: |
+    Rewrites the `packet_len` tag of PHYSEC bursts to match the layout produced by the
+    custom encoder so that downstream OFDM helper blocks consume the correct number
+    of items before scheduling the next frame.
+
+file_format: 1

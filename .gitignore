@@ -1,0 +1,12 @@
+
+.cproject
+.project
+.pydevproject
+.settings
+**/.DS_Store
+.clang_complete
+*~
+*.pyc
+*.pyo
+build*/
+

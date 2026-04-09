@@ -1,0 +1,81 @@
+id: physec_privacy_amplifier
+label: PHYSEC Privacy Amplifier (PDU)
+category: '[IEEE802.11]'
+
+parameters:
+-   id: message_bits
+    label: Message Bits
+    dtype: int
+    default: '250'
+-   id: code_bits
+    label: Code Bits
+    dtype: int
+    default: '300'
+-   id: enable_uhf
+    label: Enable UHF
+    dtype: bool
+    default: 'True'
+    options: ['True', 'False']
+    option_labels: [On, Off]
+-   id: deterministic
+    label: Deterministic Salt
+    dtype: bool
+    default: 'True'
+    options: ['True', 'False']
+    option_labels: [Deterministic, Random]
+-   id: return_salt
+    label: Return Salt
+    dtype: bool
+    default: 'False'
+    options: ['True', 'False']
+    option_labels: [Yes, No]
+-   id: salt_key
+    label: Salt Metadata Key
+    dtype: string
+    default: '"salt"'
+-   id: strict_length_check
+    label: Strict Length Check
+    dtype: bool
+    default: 'False'
+-   id: seed
+    label: RNG Seed
+    dtype: int
+    default: '0'
+
+asserts:
+- ${ message_bits > 0 }
+- ${ code_bits >= message_bits }
+
+inputs:
+-   domain: message
+    id: encoder in
+-   domain: message
+    id: decoder in
+
+outputs:
+-   domain: message
+    id: encoder out
+-   domain: message
+    id: decoder out
+
+templates:
+    imports: import ieee802_11
+    make: >
+        ieee802_11.PrivacyAmplificationPdu(
+            message_bits=${message_bits},
+            code_bits=${code_bits},
+            enable_uhf=${enable_uhf},
+            deterministic=${deterministic},
+            return_salt=${return_salt},
+            salt_key=${salt_key},
+            strict_length_check=${strict_length_check},
+            seed=${seed})
+
+documentation: |
+    Applies the GF(2) privacy amplification transform to PDUs at the message level.
+    Two message domains are exposed: encoder (message_bits → code_bits) and decoder
+    (code_bits → message_bits). When the block is disabled, it simply pads with zeros
+    so that the configured output sizes are respected. Optional salt vectors can be
+    exported via metadata (`salt_key`).
+
+file_format: 1

@@ -1,0 +1,744 @@
+options:
+  parameters:
+    author: Darius Heerklotz
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: hb
+    hier_block_src_path: '.:'
+    id: polar_codec
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: polar_codec
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: polar_config
+  id: variable_polar_code_configurator
+  parameters:
+    block_size: block_size
+    channel: polar.CHANNEL_TYPE_BEC
+    comment: 'Block is used to configure polar encoders and decoders.
+
+
+      returns dictionary with requested configuration.
+
+
+      most important dict values: ''values'' and ''positions'''
+    design_snr: '0.0'
+    mu: '32'
+    num_info_bits: frame_size * 8
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [215.25, 553.25]
+    rotation: 0
+    state: enabled
+- name: polar_decoder_scl
+  id: variable_polar_decoder_sc_list_def
+  parameters:
+    block_size: block_size
+    comment: 'Advanced ''Successive Cancellation List'' decoder
+
+
+      Greater list size usually results in better decoding performance.
+
+      But it is computationally more heavy.'
+    dim1: '1'
+    dim2: '1'
+    frozen_bit_positions: polar_config['positions']
+    frozen_bit_values: polar_config['values']
+    max_list_size: '8'
+    ndim: '0'
+    num_info_bits: frame_size * 8
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [503.5, 544.75]
+    rotation: 0
+    state: enabled
+- name: polar_encoder_scl
+  id: variable_polar_encoder_def
+  parameters:
+    block_size: block_size
+    comment: ''
+    dim1: '1'
+    dim2: '1'
+    frozen_bit_positions: polar_config['positions']
+    frozen_bit_values: polar_config['values']
+    is_packed: 'False'
+    ndim: '0'
+    num_info_bits: frame_size * 8
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [833.5, 553.25]
+    rotation: 0
+    state: enabled
+- name: variable_0
+  id: variable
+  parameters:
+    comment: ''
+    value: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [761.25, 35.0]
+    rotation: 0.0
+    state: enabled
+- name: block_size
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: ''
+    value: '512'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [577.25, 94.5]
+    rotation: 0.0
+    state: enabled
+- name: blocks_char_to_float_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1544, 592.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'True'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    k: '1'
+    l: '8'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [912, 168.0]
+    rotation: 0.0
+    state: enabled
+- name: blocks_repack_bits_bb_0_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'True'
+    comment: ''
+    endianness: gr.GR_MSB_FIRST
+    k: '1'
+    l: '8'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1920, 528.0]
+    rotation: 0.0
+    state: enabled
+- name: blocks_tagged_stream_multiply_length_0
+  id: blocks_tagged_stream_multiply_length
+  parameters:
+    affinity: ''
+    alias: ''
+    c: '8.0'
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [341.25, 417.5]
+    rotation: 0.0
+    state: enabled
+- name: blocks_tagged_stream_multiply_length_0_0
+  id: blocks_tagged_stream_multiply_length
+  parameters:
+    affinity: ''
+    alias: ''
+    c: 1/8.0
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1048, 296.0]
+    rotation: 0.0
+    state: enabled
+- name: blocks_tagged_stream_multiply_length_0_0_0
+  id: blocks_tagged_stream_multiply_length
+  parameters:
+    affinity: ''
+    alias: ''
+    c: 1/8.0
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2056, 656.0]
+    rotation: 0.0
+    state: enabled
+- name: blocks_tagged_stream_multiply_length_0_1
+  id: blocks_tagged_stream_multiply_length
+  parameters:
+    affinity: ''
+    alias: ''
+    c: '8.0'
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1128, 696.0]
+    rotation: 0.0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 200.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1216, 440.0]
+    rotation: 0
+    state: enabled
+- name: blocks_unpack_k_bits_bb_0
+  id: blocks_unpack_k_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    k: '8'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [287.75, 284.75]
+    rotation: 0
+    state: enabled
+- name: blocks_unpack_k_bits_bb_0_0
+  id: blocks_unpack_k_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    k: '8'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1080, 568.0]
+    rotation: 0
+    state: enabled
+- name: digital_map_bb_0_0
+  id: digital_map_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    map: '[-1, 1]'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1544, 704.0]
+    rotation: 0
+    state: enabled
+- name: fec_extended_tagged_decoder_0
+  id: fec_extended_tagged_decoder
+  parameters:
+    affinity: ''
+    alias: ''
+    ann: None
+    comment: ''
+    decoder_list: polar_decoder_scl
+    lentagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: 2**16
+    puncpat: puncpat
+    value: fec_extended_decoder
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1671.25, 397.5]
+    rotation: 0.0
+    state: enabled
+- name: fec_extended_tagged_encoder_0
+  id: fec_extended_tagged_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    encoder_list: polar_encoder_scl
+    lentagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    mtu: 2**16
+    puncpat: puncpat
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [641.25, 255.0]
+    rotation: 0.0
+    state: enabled
+- name: frame_size
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: Frame Size
+    short_id: ''
+    type: intx
+    value: '30'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [263.75, 8.5]
+    rotation: 0
+    state: enabled
+- name: general_pdu_chunker_epy
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nimport pmt\n\nclass\
+      \ GeneralPduChunker(gr.basic_block):\n    \"\"\"\n    General PDU chunker (no\
+      \ padding, no repetition).\n\n    - One input PDU of length M bytes\n    - Parameter\
+      \ chunk_size_bytes = N\n    - Requires M % N == 0, otherwise raises RuntimeError\n\
+      \    - Emits M/N PDUs, each of length N\n\n    Ports:\n      in  : (PMT_NIL,\
+      \ u8vector) or bare u8vector\n      out : (PMT_NIL, u8vector) chunks\n    \"\
+      \"\"\n\n    def __init__(self, chunk_size_bytes=2018, debug=False):\n      \
+      \  gr.basic_block.__init__(\n            self,\n            name=\"General PDU\
+      \ Chunker\",\n            in_sig=None,\n            out_sig=None\n        )\n\
+      \n        self.chunk_size = max(1, int(chunk_size_bytes))\n        self.debug\
+      \ = bool(debug)\n\n        self._p_in  = pmt.intern(\"in\")\n        self._p_out\
+      \ = pmt.intern(\"out\")\n\n        self.message_port_register_in(self._p_in)\n\
+      \        self.message_port_register_out(self._p_out)\n\n        self.set_msg_handler(self._p_in,\
+      \ self._on_msg)\n\n    # -------- helpers --------\n    def _dbg(self, *args):\n\
+      \        if self.debug:\n            print(\"[GeneralPduChunker]\", *args)\n\
+      \n    @staticmethod\n    def _pmt_to_bytes(msg):\n        vec = pmt.cdr(msg)\
+      \ if pmt.is_pair(msg) else msg\n        if pmt.is_u8vector(vec):\n         \
+      \   try:\n                arr = pmt.to_python(vec)\n                if isinstance(arr,\
+      \ np.ndarray) and arr.dtype == np.uint8:\n                    return arr.tobytes(order=\"\
+      C\")\n            except Exception:\n                pass\n            return\
+      \ bytes(bytearray(pmt.u8vector_elements(vec)))\n        return None\n\n    @staticmethod\n\
+      \    def _bytes_to_pdu(b: bytes):\n        try:\n            arr = np.frombuffer(b,\
+      \ dtype=np.uint8)\n            vec = pmt.to_pmt(arr)\n        except Exception:\n\
+      \            vec = pmt.init_u8vector(len(b), list(b))\n        return pmt.cons(pmt.PMT_NIL,\
+      \ vec)\n\n    # -------- handler --------\n    def _on_msg(self, msg):\n   \
+      \     data = self._pmt_to_bytes(msg)\n        if data is None:\n           \
+      \ self._dbg(\"Received non-u8vector PDU, ignoring.\")\n            return\n\n\
+      \        L = len(data)\n        N = self.chunk_size\n        if L == 0:\n  \
+      \          self._dbg(\"Received empty PDU, nothing to chunk.\")\n          \
+      \  return\n\n        if L % N != 0:\n            err = f\"Input length {L} not\
+      \ divisible by chunk_size {N} (no padding allowed).\"\n            self._dbg(\"\
+      [ERROR]\", err)\n            # \u201Cthrow error if not possible\u201D\n   \
+      \         raise RuntimeError(err)\n\n        num_chunks = L // N\n        self._dbg(f\"\
+      Chunking {L} bytes into {num_chunks} chunks of {N} bytes.\")\n\n        for\
+      \ i in range(num_chunks):\n            start = i * N\n            end   = start\
+      \ + N\n            chunk = data[start:end]\n            self.message_port_pub(self._p_out,\
+      \ self._bytes_to_pdu(chunk))\n\n    # -------- setters --------\n    def set_chunk_size_bytes(self,\
+      \ n: int):\n        n = int(n)\n        if n <= 0:\n            return\n   \
+      \     self.chunk_size = n\n        self._dbg(f\"set_chunk_size_bytes -> {self.chunk_size}\"\
+      )\n"
+    affinity: ''
+    alias: ''
+    chunk_size_bytes: frame_size
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: '(''General PDU Chunker'', ''GeneralPduChunker'', [(''chunk_size_bytes'',
+      ''2018''), (''debug'', ''False'')], [(''in'', ''message'', 1)], [(''out'', ''message'',
+      1)], ''\nGeneral PDU chunker (no padding, no repetition).\n\n- One input PDU
+      of length M bytes\n- Parameter chunk_size_bytes = N\n- Requires M % N == 0,
+      otherwise raises RuntimeError\n- Emits M/N PDUs, each of length N\n\nPorts:\n  in  :
+      (PMT_NIL, u8vector) or bare u8vector\n  out : (PMT_NIL, u8vector) chunks\n'',
+      [''debug''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [224, 200.0]
+    rotation: 0.0
+    state: enabled
+- name: general_pdu_chunker_epy_0
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nimport pmt\n\nclass\
+      \ GeneralPduChunker(gr.basic_block):\n    \"\"\"\n    General PDU chunker (no\
+      \ padding, no repetition).\n\n    - One input PDU of length M bytes\n    - Parameter\
+      \ chunk_size_bytes = N\n    - Requires M % N == 0, otherwise raises RuntimeError\n\
+      \    - Emits M/N PDUs, each of length N\n\n    Ports:\n      in  : (PMT_NIL,\
+      \ u8vector) or bare u8vector\n      out : (PMT_NIL, u8vector) chunks\n    \"\
+      \"\"\n\n    def __init__(self, chunk_size_bytes=2018, debug=False):\n      \
+      \  gr.basic_block.__init__(\n            self,\n            name=\"General PDU\
+      \ Chunker\",\n            in_sig=None,\n            out_sig=None\n        )\n\
+      \n        self.chunk_size = max(1, int(chunk_size_bytes))\n        self.debug\
+      \ = bool(debug)\n\n        self._p_in  = pmt.intern(\"in\")\n        self._p_out\
+      \ = pmt.intern(\"out\")\n\n        self.message_port_register_in(self._p_in)\n\
+      \        self.message_port_register_out(self._p_out)\n\n        self.set_msg_handler(self._p_in,\
+      \ self._on_msg)\n\n    # -------- helpers --------\n    def _dbg(self, *args):\n\
+      \        if self.debug:\n            print(\"[GeneralPduChunker]\", *args)\n\
+      \n    @staticmethod\n    def _pmt_to_bytes(msg):\n        vec = pmt.cdr(msg)\
+      \ if pmt.is_pair(msg) else msg\n        if pmt.is_u8vector(vec):\n         \
+      \   try:\n                arr = pmt.to_python(vec)\n                if isinstance(arr,\
+      \ np.ndarray) and arr.dtype == np.uint8:\n                    return arr.tobytes(order=\"\
+      C\")\n            except Exception:\n                pass\n            return\
+      \ bytes(bytearray(pmt.u8vector_elements(vec)))\n        return None\n\n    @staticmethod\n\
+      \    def _bytes_to_pdu(b: bytes):\n        try:\n            arr = np.frombuffer(b,\
+      \ dtype=np.uint8)\n            vec = pmt.to_pmt(arr)\n        except Exception:\n\
+      \            vec = pmt.init_u8vector(len(b), list(b))\n        return pmt.cons(pmt.PMT_NIL,\
+      \ vec)\n\n    # -------- handler --------\n    def _on_msg(self, msg):\n   \
+      \     data = self._pmt_to_bytes(msg)\n        if data is None:\n           \
+      \ self._dbg(\"Received non-u8vector PDU, ignoring.\")\n            return\n\n\
+      \        L = len(data)\n        N = self.chunk_size\n        if L == 0:\n  \
+      \          self._dbg(\"Received empty PDU, nothing to chunk.\")\n          \
+      \  return\n\n        if L % N != 0:\n            err = f\"Input length {L} not\
+      \ divisible by chunk_size {N} (no padding allowed).\"\n            self._dbg(\"\
+      [ERROR]\", err)\n            # \u201Cthrow error if not possible\u201D\n   \
+      \         raise RuntimeError(err)\n\n        num_chunks = L // N\n        self._dbg(f\"\
+      Chunking {L} bytes into {num_chunks} chunks of {N} bytes.\")\n\n        for\
+      \ i in range(num_chunks):\n            start = i * N\n            end   = start\
+      \ + N\n            chunk = data[start:end]\n            self.message_port_pub(self._p_out,\
+      \ self._bytes_to_pdu(chunk))\n\n    # -------- setters --------\n    def set_chunk_size_bytes(self,\
+      \ n: int):\n        n = int(n)\n        if n <= 0:\n            return\n   \
+      \     self.chunk_size = n\n        self._dbg(f\"set_chunk_size_bytes -> {self.chunk_size}\"\
+      )\n"
+    affinity: ''
+    alias: ''
+    chunk_size_bytes: int(block_size / 8)
+    comment: ''
+    debug: 'False'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: '(''General PDU Chunker'', ''GeneralPduChunker'', [(''chunk_size_bytes'',
+      ''2018''), (''debug'', ''False'')], [(''in'', ''message'', 1)], [(''out'', ''message'',
+      1)], ''\nGeneral PDU chunker (no padding, no repetition).\n\n- One input PDU
+      of length M bytes\n- Parameter chunk_size_bytes = N\n- Requires M % N == 0,
+      otherwise raises RuntimeError\n- Emits M/N PDUs, each of length N\n\nPorts:\n  in  :
+      (PMT_NIL, u8vector) or bare u8vector\n  out : (PMT_NIL, u8vector) chunks\n'',
+      [''debug''])'
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 360.0]
+    rotation: 0.0
+    state: enabled
+- name: pad_sink_0
+  id: pad_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: enc_out
+    num_streams: '1'
+    optional: 'False'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1680, 120.0]
+    rotation: 0.0
+    state: enabled
+- name: pad_sink_1
+  id: pad_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: dec_out
+    num_streams: '1'
+    optional: 'True'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2272, 488.0]
+    rotation: 0.0
+    state: enabled
+- name: pad_source_0
+  id: pad_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: enc_in
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_streams: '1'
+    optional: 'False'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [57.5, 187.5]
+    rotation: 0.0
+    state: enabled
+- name: pad_source_0_0
+  id: pad_source
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    label: dec_in
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_streams: '1'
+    optional: 'True'
+    type: message
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [648.75, 472.5]
+    rotation: 0.0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [57.5, 366.25]
+    rotation: 0.0
+    state: enabled
+- name: pdu_pdu_to_tagged_stream_0_0
+  id: pdu_pdu_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [861.25, 477.5]
+    rotation: 0.0
+    state: enabled
+- name: pdu_tagged_stream_to_pdu_0
+  id: pdu_tagged_stream_to_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1416, 128.0]
+    rotation: 0.0
+    state: enabled
+- name: pdu_tagged_stream_to_pdu_0_0
+  id: pdu_tagged_stream_to_pdu
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tag: packet_len
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2120, 352.0]
+    rotation: 0.0
+    state: enabled
+- name: puncpat
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: ''
+    value: '''11'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [450.75, 7.25]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: parameter
+  parameters:
+    alias: ''
+    comment: ''
+    hide: none
+    label: ''
+    short_id: ''
+    type: ''
+    value: 5e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [279.5, 158.25]
+    rotation: 0.0
+    state: enabled
+
+connections:
+- [blocks_char_to_float_0, '0', fec_extended_tagged_decoder_0, '0']
+- [blocks_repack_bits_bb_0, '0', blocks_tagged_stream_multiply_length_0_0, '0']
+- [blocks_repack_bits_bb_0_0, '0', blocks_tagged_stream_multiply_length_0_0_0, '0']
+- [blocks_tagged_stream_multiply_length_0, '0', fec_extended_tagged_encoder_0, '0']
+- [blocks_tagged_stream_multiply_length_0_0, '0', pdu_tagged_stream_to_pdu_0, '0']
+- [blocks_tagged_stream_multiply_length_0_0_0, '0', pdu_tagged_stream_to_pdu_0_0,
+  '0']
+- [blocks_tagged_stream_multiply_length_0_1, '0', digital_map_bb_0_0, '0']
+- [blocks_throttle2_0, '0', blocks_tagged_stream_multiply_length_0, '0']
+- [blocks_throttle2_0_0, '0', blocks_unpack_k_bits_bb_0_0, '0']
+- [blocks_unpack_k_bits_bb_0, '0', blocks_throttle2_0, '0']
+- [blocks_unpack_k_bits_bb_0_0, '0', blocks_tagged_stream_multiply_length_0_1, '0']
+- [digital_map_bb_0_0, '0', blocks_char_to_float_0, '0']
+- [fec_extended_tagged_decoder_0, '0', blocks_repack_bits_bb_0_0, '0']
+- [fec_extended_tagged_encoder_0, '0', blocks_repack_bits_bb_0, '0']
+- [general_pdu_chunker_epy, out, pdu_pdu_to_tagged_stream_0, pdus]
+- [general_pdu_chunker_epy_0, out, pdu_pdu_to_tagged_stream_0_0, pdus]
+- [pad_source_0, out, general_pdu_chunker_epy, in]
+- [pad_source_0_0, out, general_pdu_chunker_epy_0, in]
+- [pdu_pdu_to_tagged_stream_0, '0', blocks_unpack_k_bits_bb_0, '0']
+- [pdu_pdu_to_tagged_stream_0_0, '0', blocks_throttle2_0_0, '0']
+- [pdu_tagged_stream_to_pdu_0, pdus, pad_sink_0, in]
+- [pdu_tagged_stream_to_pdu_0_0, pdus, pad_sink_1, in]
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

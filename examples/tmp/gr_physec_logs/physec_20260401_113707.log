@@ -1,0 +1,80 @@
+11:37:07 [INFO] JSON-Lines output → /home/darius/Dokumente/Research/MA/Code/physim-demo-gcbooth-priv/examples/tmp/gr_physec_logs/physec_20260401_113707.jsonl
+11:37:10 [DEBUG] Opened packet offset=0, expected=694 symbols
+11:37:10 [DEBUG] Opened packet offset=694, expected=694 symbols
+11:37:10 [DEBUG] Opened packet offset=1388, expected=694 symbols
+11:37:10 [INFO] Packet #1 | offset=1388 | SNR=11.91 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:10 [INFO] Packet #2 | offset=694 | SNR=11.55 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:10 [DEBUG] Opened packet offset=2082, expected=694 symbols
+11:37:10 [DEBUG] Opened packet offset=2776, expected=694 symbols
+11:37:10 [DEBUG] Opened packet offset=3470, expected=694 symbols
+11:37:11 [DEBUG] Opened packet offset=4164, expected=694 symbols
+11:37:11 [INFO] Packet #3 | offset=4164 | SNR=11.24 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:11 [INFO] Packet #4 | offset=3470 | SNR=13.79 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:11 [INFO] Packet #5 | offset=2776 | SNR=12.65 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:11 [INFO] Packet #6 | offset=2082 | SNR=14.20 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:11 [INFO] Packet #7 | offset=0 | SNR=10.52 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:11 [DEBUG] Opened packet offset=4858, expected=694 symbols
+11:37:11 [DEBUG] Opened packet offset=5552, expected=694 symbols
+11:37:11 [DEBUG] Opened packet offset=6246, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=6940, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=7634, expected=694 symbols
+11:37:12 [INFO] Packet #8 | offset=7634 | SNR=9.94 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:12 [INFO] Packet #9 | offset=6940 | SNR=6.19 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:12 [INFO] Packet #10 | offset=6246 | SNR=3.84 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:12 [INFO] Packet #11 | offset=5552 | SNR=8.21 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:12 [INFO] Packet #12 | offset=4858 | SNR=11.64 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:12 [DEBUG] Opened packet offset=8328, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=9022, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=9716, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=10410, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=11104, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=11798, expected=694 symbols
+11:37:12 [DEBUG] Opened packet offset=12492, expected=694 symbols
+11:37:13 [INFO] Packet #13 | offset=12492 | SNR=7.88 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #14 | offset=11798 | SNR=10.42 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #15 | offset=11104 | SNR=12.74 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #16 | offset=10410 | SNR=12.75 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #17 | offset=9716 | SNR=13.22 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #18 | offset=9022 | SNR=12.46 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [INFO] Packet #19 | offset=8328 | SNR=12.34 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:13 [DEBUG] Opened packet offset=13186, expected=694 symbols
+11:37:13 [DEBUG] Opened packet offset=13880, expected=694 symbols
+11:37:13 [DEBUG] Opened packet offset=14574, expected=694 symbols
+11:37:13 [DEBUG] Opened packet offset=15268, expected=694 symbols
+11:37:13 [DEBUG] Opened packet offset=15962, expected=694 symbols
+11:37:14 [DEBUG] Opened packet offset=16656, expected=694 symbols
+11:37:14 [DEBUG] Opened packet offset=17350, expected=694 symbols
+11:37:14 [INFO] Packet #20 | offset=17350 | SNR=4.49 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:14 [INFO] Packet #21 | offset=16656 | SNR=6.67 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:14 [INFO] Packet #22 | offset=15962 | SNR=8.72 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:14 [INFO] Packet #23 | offset=15268 | SNR=9.13 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:14 [INFO] Packet #24 | offset=14574 | SNR=7.56 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:14 [INFO] Packet #25 | offset=13880 | SNR=8.20 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [INFO] Packet #26 | offset=13186 | SNR=6.57 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [DEBUG] Opened packet offset=18044, expected=694 symbols
+11:37:15 [DEBUG] Opened packet offset=18738, expected=694 symbols
+11:37:15 [DEBUG] Opened packet offset=19432, expected=694 symbols
+11:37:15 [DEBUG] Opened packet offset=20126, expected=694 symbols
+11:37:15 [DEBUG] Opened packet offset=20820, expected=694 symbols
+11:37:15 [DEBUG] Opened packet offset=21514, expected=694 symbols
+11:37:15 [INFO] Packet #27 | offset=21514 | SNR=3.51 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [INFO] Packet #28 | offset=20820 | SNR=4.32 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [INFO] Packet #29 | offset=20126 | SNR=2.96 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [INFO] Packet #30 | offset=19432 | SNR=4.86 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:15 [INFO] Packet #31 | offset=18738 | SNR=3.14 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [INFO] Packet #32 | offset=18044 | SNR=4.25 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [DEBUG] Opened packet offset=22208, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=22902, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=23596, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=24290, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=24984, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=25678, expected=694 symbols
+11:37:16 [DEBUG] Opened packet offset=26372, expected=694 symbols
+11:37:16 [INFO] Packet #33 | offset=26372 | SNR=8.14 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [INFO] Packet #34 | offset=25678 | SNR=8.17 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [INFO] Packet #35 | offset=24984 | SNR=7.93 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [INFO] Packet #36 | offset=24290 | SNR=6.11 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [INFO] Packet #37 | offset=23596 | SNR=5.08 dB | enc=8 | psdu=16200 B | syms=694 | LLR-bits=133248
+11:37:16 [DEBUG] Opened packet offset=27066, expected=694 symbols
+11:37:27 [INFO] Packet #38 | offset=22902 | SNR=6.33 dB | enc=8 | psdu=16200 B | syms=547 | LLR-bits=105024
+11:37:27 [INFO] Stopped. Total packets flushed: 38
